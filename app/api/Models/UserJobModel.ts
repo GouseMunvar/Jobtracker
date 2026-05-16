@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import Job from "./JobModel";
 
 const userJobSchema = new mongoose.Schema(
   {
@@ -16,8 +17,8 @@ const userJobSchema = new mongoose.Schema(
 
     status: {
       type: String,
-      enum: ["applied", "interview", "rejected", "offer"],
-      default: "applied",
+      enum: ["applied", "visited"],
+     
     },
 
     appliedDate: {

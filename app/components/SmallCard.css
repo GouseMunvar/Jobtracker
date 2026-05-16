@@ -1,0 +1,36 @@
+
+.secondSection{
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    flex-direction: column;
+}
+
+.smallCards{
+    display: flex;
+    width: 100%;;
+    gap:20px;
+    justify-content: space-between;
+}
+
+.smallCard {
+  background: var(--background-secondary);
+  width: calc((100% / 4) ) !important;
+  box-sizing: content-box;
+  padding:10px;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  gap:10px;
+}
+.smallCard h4{
+    margin:0;
+   
+    color: var(--text-primary);
+}
+
+.smallCard p
+{
+    margin:0;
+    color: var(--text-secondary);
+}

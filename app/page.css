@@ -1,0 +1,214 @@
+.Header{
+    margin-top: 20px;
+}
+.Header p{
+    margin:0;
+    color: var(--text-secondary);
+    
+}
+.MainLayout{
+    width:60%;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.secondSection{
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    flex-direction: column;
+     margin-bottom: 20px;
+}
+
+.smallCards{
+    display: flex;
+    width: 100%;;
+    gap:20px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+   
+}
+
+.smallCard {
+  background: var(--background-secondary);
+  width: calc((100% / 4) - 60px) !important;
+  box-sizing: content-box;
+  padding:10px;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  gap:10px;
+}
+.smallCard h4{
+    margin:0;
+   
+    color: var(--text-primary);
+}
+
+.smallCard p
+{
+    margin:0;
+    color: var(--text-secondary);
+}
+
+.Buttons button{
+    padding:5px 10px;
+    border-radius: 5px;
+    background: var(--background-primary);
+    font-size: 14px;
+    border:var(--text-secondary) 1px solid;
+}
+
+.Buttons button:not(:first-child) {
+    margin-left: 20px;
+}
+.chart h4{
+    display: block;
+    
+}
+
+.parent{
+    background-color: var(--background-primary);
+    border-radius: 5px;
+    border:var(--text-primary) 1px solid;
+    box-sizing: border-box;
+    padding:10px 10px;
+}
+.parent :hover{
+    background-color: var(--background-secondary);
+
+
+}
+
+
+
+.parent {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    
+}
+    
+.div2 {
+    grid-column-start: 1;
+    grid-row-start: 2;
+    width:40px;
+    height: 40px !important;
+    border: 5px;
+    background-color: red;
+}
+
+.div3 {
+    grid-column: span 2 / span 2;
+    grid-column-start: 2;
+    grid-row-start: 2;
+    margin:0;
+    font-size:14px;
+}
+
+.div4 {
+    grid-column: span 2 / span 2;
+    grid-column-start: 2;
+    grid-row-start: 1;
+    margin:0;
+    
+}
+
+.div5 {
+    grid-column: span 2 / span 2;
+    grid-column-start: 2;
+    grid-row-start: 3;
+}
+
+.div6 {
+    grid-column-start: 6;
+    grid-row-start: 2;
+}
+
+.div7 {
+    grid-column-start: 7;
+    grid-row-start: 2;
+}
+
+.div7 p{
+    margin:0;
+}
+
+.chart{
+    display: flex;
+    height: 300px;
+    width: 100%;
+}
+
+.LineChart{
+    width: 50%;
+} 
+.PieChart{
+    width:50%;
+}
+.pagination{
+    width:100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+
+    .MainLayout{
+        width:80%;
+    }
+    .secondSection{
+        width:100%;
+    }
+   
+}   
+
+
+@media screen and (min-width: 320px) and (max-width:480px) {
+.MainLayout{
+    width: 90%;
+
+}
+.smallCard{
+    width:40% !important;
+}
+
+.Buttons button{
+      padding:2px 5px;
+    border-radius: 5px;
+    background: var(--background-primary);
+    font-size: 12px;
+    border:var(--text-secondary) 1px solid;
+
+
+}
+
+.Buttons button:not(:first-child) {
+    margin-left: 10px;
+}
+
+.chart{
+    display: flex;
+    flex-direction: column;
+    height: 600px;
+}
+
+.LineChart{
+    width: 100%;
+} 
+.PieChart{
+    width:100%;
+}
+
+
+
+div[class*="recharts-wrapper"] {
+  width: 100%;
+}
+
+
+    
+}
+

@@ -1,0 +1,49 @@
+.job-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  background-color: #ffffff;
+  border: 0.5px solid #e9ecef;
+  border-radius: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.job-card:hover {
+  border-color: #ced4da;
+  background-color: #f8f9fa;
+}
+.job-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  border: 0.5px solid #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6c757d;
+  flex-shrink: 0;
+}
+.job-info { flex: 1; min-width: 0; }
+.job-role  { font-size: 14px; font-weight: 500; color: #212529; }
+.job-company { font-size: 13px; color: #6c757d; margin-top: 2px; }
+.job-meta  { display: flex; gap: 12px; margin-top: 6px; flex-wrap: wrap; }
+.job-meta span { font-size: 11px; color: #adb5bd; }
+
+/* badges */
+.job-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 99px; white-space: nowrap; flex-shrink: 0; }
+.badge-applied    { background: #E6F1FB; color: #0C447C; }
+.badge-screening  { background: #FAEEDA; color: #633806; }
+.badge-interview  { background: #EAF3DE; color: #27500A; }
+.badge-assessment { background: #EEEDFE; color: #3C3489; }
+.badge-offer      { background: #E1F5EE; color: #085041; }
+.badge-rejected   { background: #FCEBEB; color: #791F1F; }
+
+.job-date { text-align: right; flex-shrink: 0; }
+.job-date .date { font-size: 12px; color: #6c757d; }
+.job-date .ago  { font-size: 11px; color: #adb5bd; margin-top: 2px; }
+.job-link-icon  { font-size: 13px; color: #adb5bd; flex-shrink: 0; }

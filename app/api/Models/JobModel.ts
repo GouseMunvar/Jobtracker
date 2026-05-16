@@ -5,16 +5,17 @@ export interface IJob extends Document {
   title: string;
   company: string;
   location?: string;
+  jobId?: string; // for external API jobs
 
 
 
  
 
-  // 🔥 for external API jobs (cron jobs)
-  source?: string;
-  externalId?: string;
+ 
   url:string;
   logo:string;
+  salary:string;
+  publishedDate:string;
 }
 
 const jobSchema = new Schema<IJob>(
@@ -22,16 +23,17 @@ const jobSchema = new Schema<IJob>(
     title: { type: String, required: true },
     company: { type: String, required: true },
     location: { type: String },
+    jobId: { type: String }, // for external API jobs
 
    
 
-   
+    salary:{type:String},
     logo:{type:String,required:true},
     url:{type:String,required:true},
+    publishedDate:{type:String},
 
     // 🌐 external job tracking
-    source: { type: String }, // e.g. "remotive", "jsearch"
-    externalId: { type: String }, // to avoid duplicates
+   
   },
   { timestamps: true }
 );

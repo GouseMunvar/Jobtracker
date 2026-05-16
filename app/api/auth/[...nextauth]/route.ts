@@ -7,6 +7,7 @@ import NextAuth from "next-auth";
 
 
 export const authOptions: AuthOptions = {
+   secret: process.env.NEXTAUTH_SECRET,
   providers: [
     CredentialsProvider({
       name: "Credentials",
@@ -15,15 +16,17 @@ export const authOptions: AuthOptions = {
         username: { label: "Username", type: "text", placeholder: "jsmith" },
         password: { label: "Password", type: "password" },
       },
-
+   
       async authorize(credentials) {
+         console.log("Authorize called", credentials);
         if (!credentials?.username || !credentials?.password) {
           return null;
         }
 
         await connectDB();
 
-        const user = await User.findOne({ name: credentials.username });
+        const user = await User.findOne({ email: credentials.username });
+        console.log("User found:", user);
 
         if (!user) return null;
 
@@ -37,6 +40,7 @@ export const authOptions: AuthOptions = {
         return {
           id: user._id.toString(),
           name: user.name,
+          email:user.email
         };
       },
       
@@ -44,6 +48,7 @@ export const authOptions: AuthOptions = {
   ],
 
   session: {
+   
     strategy: "jwt",
     maxAge: 60 * 60, // 1 hour (in seconds)
   },
@@ -54,6 +59,7 @@ export const authOptions: AuthOptions = {
       if (user) {
         token.id = user.id;
         token.name = user.name;
+        token.email = user.email;
       }
       return token;
     },
@@ -61,8 +67,13 @@ export const authOptions: AuthOptions = {
     
 
     async session({ session, token }) {
+      connectDB()
       if (session.user) {
         (session.user as any).id = token.id;
+        session.user.name = token.name;
+        session.user.email = token.email;
+  
+
        
       }
       return session;
